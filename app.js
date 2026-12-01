@@ -420,7 +420,7 @@
   if (exp) exp.textContent = Math.max(1, new Date().getFullYear() - 2022) + '+';
   var cvs = $('#cvSize');
   if (cvs) {
-    fetch('Brian-Onyango-Ezekiel-CV.pdf', { method: 'HEAD' }).then(function (r) {
+    fetch('Brian-Ezekiel-CV.pdf', { method: 'HEAD' }).then(function (r) {
       var n = Number(r.headers.get('Content-Length') || 0);
       if (n) cvs.textContent = '· ' + Math.round(n / 1024) + ' KB';
     }).catch(function () {});
