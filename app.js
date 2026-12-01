@@ -320,12 +320,7 @@
     var bn = $('#backName');
     if (bn) bn.textContent = '· Welcome back!';
   }
-  function byeIntro() { var i = $('#intro'); if (i) i.classList.add('gone'); }
-  if (/[?&]shot=1/.test(location.search)) { var i0 = $('#intro'); if (i0) i0.remove(); }
-  else {
-    window.addEventListener('load', function () { setTimeout(byeIntro, 450); });
-    setTimeout(byeIntro, 2600);
-  }
+
 
   // Theme / accent / font-size (persisted)
   var root = document.documentElement;
