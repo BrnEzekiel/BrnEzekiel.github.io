@@ -258,12 +258,13 @@
       return;
     }
     var topic = form.topic ? form.topic.value : 'General';
+    if (form._honey && form._honey.value) return; // bots fill the hidden field; silently drop
     sendBtn.disabled = true;
     note.textContent = 'Sending…';
     fetch('https://formsubmit.co/ajax/brianonyango229@gmail.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name: name, email: email, topic: topic, message: message, _subject: 'Portfolio enquiry (' + topic + ') from ' + name, _autoresponse: 'Thanks for reaching out — I reply within a day. — Brian' })
+      body: JSON.stringify({ name: name, email: email, topic: topic, message: message, _subject: 'Portfolio enquiry (' + topic + ') from ' + name, _template: 'table', _autoresponse: 'Thanks for reaching out — I reply within a day. — Brian' })
     }).then(function (res) {
       if (!res.ok) throw new Error('send failed');
       return res.json();
@@ -622,7 +623,7 @@
     fetch('https://formsubmit.co/ajax/brianonyango229@gmail.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ email: em, _subject: 'Newsletter signup: ' + em })
+      body: JSON.stringify({ email: em, _subject: 'Newsletter signup: ' + em, _template: 'table' })
     }).then(function (r) {
       if (!r.ok) throw 0;
       nn.textContent = 'Subscribed — welcome aboard.';
@@ -685,25 +686,6 @@
       });
       m.addEventListener('mouseleave', function () { m.style.transform = ''; });
     });
-  }
-
-  // December snow
-  var snow = $('#snow');
-  if (snow && !RM && new Date().getMonth() === 11) {
-    snow.style.display = 'block';
-    var sctx = snow.getContext('2d'), flakes = [];
-    snow.width = innerWidth; snow.height = innerHeight;
-    for (var f = 0; f < 80; f++) flakes.push({ x: Math.random() * snow.width, y: Math.random() * snow.height, r: Math.random() * 2.5 + 0.8, v: Math.random() * 0.9 + 0.3 });
-    (function fall() {
-      sctx.clearRect(0, 0, snow.width, snow.height);
-      sctx.fillStyle = 'rgba(255,255,255,.8)';
-      flakes.forEach(function (p) {
-        p.y += p.v;
-        if (p.y > snow.height) { p.y = -4; p.x = Math.random() * snow.width; }
-        sctx.beginPath(); sctx.arc(p.x, p.y, p.r, 0, 7); sctx.fill();
-      });
-      requestAnimationFrame(fall);
-    })();
   }
 
   // Service worker (http only)

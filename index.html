@@ -118,12 +118,9 @@
           </ol>
           <ul class="hl-links">
             <li><a href="#resume">Skills &amp; education ↓</a></li>
-            <li><a href="#portfolio">3 shipped projects ↓</a></li>
+            <li><a href="#portfolio">4 shipped projects ↓</a></li>
             <li><a href="Brian-Onyango-Ezekiel-CV.pdf" download>CV download</a></li>
           </ul>
-        </div>
-        <div class="about-visual rv">
-          <picture><source srcset="portrait.webp" type="image/webp"><img class="about-photo" src="portrait.png" alt="Portrait of Brian Onyango Ezekiel"></picture>
         </div>
       </div>
     </section>
@@ -203,7 +200,7 @@
         <div class="stats rv-group">
           <div class="stat rv"><strong data-count="15" data-suffix="%">15%</strong><span>repeat-order lift at Powwater</span></div>
           <div class="stat rv"><strong data-count="50" data-suffix="%">50%</strong><span>dev attack-success on eval v4</span></div>
-          <div class="stat rv"><strong data-count="3" data-suffix="">3</strong><span>live projects shipped</span></div>
+          <div class="stat rv"><strong data-count="4" data-suffix="">4</strong><span>live projects shipped</span></div>
           <div class="stat rv"><strong data-count="2" data-suffix="">2</strong><span>active AI contracts</span></div>
         </div>
         <div class="shelf rv">
@@ -277,6 +274,17 @@
               <p>Dental clinic website, live in production.</p>
               <p class="techs"><button data-tech="react">React</button><button data-tech="firebase">Firebase</button></p>
               <p class="gh-line independent">Independent client build · code on request</p>
+              <button class="text-btn">Details</button>
+            </div>
+          </article>
+          <article class="card rv" data-tags="web" data-tech="react" data-featured="4" data-repo="BrnEzekiel/VoxResearch" data-shots="img-vox.png" data-video="" data-title="VoxResearch" data-body="Voice-first AI research assistant: ask by voice or text in English, Kiswahili, or Sheng and get cited answers with 120+ auto visualizations, PDF export, and offline voice input. Live in production." data-problem="Research tools ignore African languages and bury answers without sources." data-process="React + FastAPI app on Vercel and Render: Meta LLM answer synthesis, 120+ chart detectors, voice transcription, device-level quotas." data-result="A live research assistant with mandatory citations, built for the Kiroween 2026 hackathon." data-link="https://voxresearch-app.vercel.app" data-link-label="Open live site" data-repo-link="https://github.com/BrnEzekiel/VoxResearch">
+            <div class="thumb t4" aria-hidden="true"><img src="img-vox.png" alt=""></div>
+            <div class="card-body">
+              <p class="card-tag">Web · AI research</p>
+              <h3>VoxResearch</h3>
+              <p>Voice-first AI research with citations, live in production.</p>
+              <p class="techs"><button data-tech="react">React</button></p>
+              <p class="gh-line" data-gh="BrnEzekiel/VoxResearch"><span class="gh-stars">★ …</span> · <img class="badge" src="https://img.shields.io/github/languages/top/BrnEzekiel/VoxResearch" alt="Top language" loading="lazy" onerror="var l=this.parentNode;this.remove();if(!l.textContent.trim())l.remove();"></p>
               <button class="text-btn">Details</button>
             </div>
           </article>
@@ -357,6 +365,7 @@
           <label>Your email<input type="email" name="email" autocomplete="email" required></label>
           <label>Purpose<select name="topic"><option>Freelance project</option><option>Annotation work</option><option>Book a call</option><option>Just saying hi</option></select></label>
           <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="form-note" id="formNote" role="status"></p>
           <button class="btn magnet" type="submit">Send message</button>
           <p class="privacy muted small">Your details go only to my inbox — never shared, never listed.</p>
@@ -432,7 +441,6 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
-  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
   <div class="intro" id="intro" aria-hidden="true"><span>BE</span></div>
 
   <script src="hero3d.js" defer></script>
