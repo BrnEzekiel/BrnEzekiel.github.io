@@ -366,7 +366,6 @@
     ['#navLinks a[href="#contact"]', 'Wasiliana'],
     ['#about h2', 'KUHUSU'], ['#resume h2', 'WASIFU'], ['#portfolio h2', 'KAZI'],
     ['#proof h2', 'USHAHIDI'], ['#blog h2', 'BLOGU'], ['#contact h2', 'WASILIANA'],
-    ['#changelog h2', 'MABADILIKO'],
     ['.hero-cta .ghost', 'Kazi'], ['#contactForm button[type="submit"]', 'Tuma ujumbe'],
     ['#newsForm button[type="submit"]', 'Jiandikishe']
   ];
