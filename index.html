@@ -1,436 +1,1651 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brian Ezekiel — AI Evaluation &amp; Red Teaming Specialist</title>
-  <meta name="description" content="Portfolio of Brian Ezekiel: AI evaluation and red teaming specialist based in Nairobi, Kenya.">
-  <meta name="author" content="Brian Ezekiel">
-  <link rel="canonical" href="https://brnezekiel.me/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0e14'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%2335a7ff' text-anchor='middle'%3EBE%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <meta name="theme-color" content="#0b0e14">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Brian Ezekiel">
-  <meta property="og:title" content="Brian Ezekiel — AI Evaluation &amp; Red Teaming Specialist">
-  <meta property="og:description" content="Portfolio of Brian Ezekiel: AI evaluation, red teaming, and data annotation. Based in Nairobi, open to remote work.">
-  <meta property="og:url" content="https://brnezekiel.me/">
-  <meta property="og:image" content="https://brnezekiel.me/banner.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Brian Ezekiel — AI Evaluation &amp; Red Teaming Specialist">
-  <meta name="twitter:description" content="AI evaluation, red teaming, and data annotation. Based in Nairobi, open to remote work.">
-  <meta name="twitter:image" content="https://brnezekiel.me/banner.jpg">
-  <link rel="preconnect" href="https://formsubmit.co">
-  <script defer data-domain="brnezekiel.me" src="https://plausible.io/js/script.js"></script>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Brian Ezekiel","alternateName":["Ezekiel Brian","BrnEzekiel"],"description":"AI evaluation and red teaming specialist based in Nairobi, Kenya, open to remote work.","jobTitle":"AI Evaluation & Red Teaming Specialist","url":"https://brnezekiel.me/","email":"mailto:brianonyango229@gmail.com","telephone":"+254700911507","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"knowsAbout":["AI red teaming","LLM evaluation","Prompt injection testing","Data annotation","AI safety"],"sameAs":["https://github.com/BrnEzekiel"]}
-  </script>
+  <meta name="description" content="Portfolio of Brian Onyango Ezekiel: AI evaluation, LLM red teaming, and full-stack web engineering from Nairobi, Kenya." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --surface-hover: #f0f1f3;
+      --border: #e5e7eb;
+      --border-strong: #d4d4d8;
+      --ink: #0a0a0a;
+      --ink-soft: #27272a;
+      --muted: #52525b;
+      --radius: 16px;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.16);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 124px;
+      overflow-x: hidden;
+    }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f7f7f8; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0a0a0a; }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--ink);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 400;
+      pointer-events: none;
+    }
+
+    /* Sticky Section Indicator / Back-to-Top Ring */
+    .sticky-indicator {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 250;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px 7px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-out);
+    }
+    .sticky-indicator.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .progress-ring-svg { width: 22px; height: 22px; transform: rotate(-90deg); flex-shrink: 0; }
+    .progress-ring-bg { fill: none; stroke: #e5e7eb; stroke-width: 2.5; }
+    .progress-ring-fg {
+      fill: none;
+      stroke: #0a0a0a;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 56.55;
+      stroke-dashoffset: 56.55;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 96px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      z-index: 350;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.24s var(--ease-out);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Full-width Shell */
+    .page-shell {
+      width: 100%;
+      padding: 0 clamp(18px, 4vw, 56px);
+    }
+
+    /* Top Minimalist Header Banner */
+    .top-banner {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      padding: 20px clamp(18px, 4vw, 56px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .banner-copy-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s ease;
+    }
+    .banner-copy-btn:hover { color: var(--ink); }
+    .banner-copy-btn.copied { color: #16a34a; font-weight: 600; }
+
+    .banner-right-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .utility-toggle,
+    .cmd-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-soft);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s var(--ease-out);
+    }
+    .utility-toggle:hover,
+    .utility-toggle.active,
+    .cmd-trigger-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .kbd-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid currentColor;
+      opacity: 0.75;
+    }
+    .banner-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(36px, 6vw, 68px) clamp(18px, 4vw, 56px) 36px;
+      background-image: radial-gradient(rgba(10, 10, 10, 0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .availability-wrap { position: relative; display: inline-flex; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #bbf7d0;
+      cursor: pointer;
+    }
+    .live-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+    }
+    .availability-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: 260px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      z-index: 260;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.2s var(--ease-out);
+    }
+    .availability-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .avail-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .avail-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .hero-title {
+      font-size: clamp(30px, 4.4vw, 54px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      max-width: 1120px;
+      margin-bottom: 18px;
+    }
+    .hero-bio {
+      font-size: clamp(15px, 1.3vw, 17px);
+      color: var(--ink-soft);
+      max-width: 980px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s var(--ease-out), background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary { background: var(--ink); color: #ffffff; }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-secondary { background: #ffffff; color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface); }
+
+    /* Asymmetric Bento KPI Strip */
+    .bento-kpi-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    .bento-cell {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .bento-cell-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .bento-value {
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .bento-sub { font-size: 12.5px; color: var(--muted); }
+
+    /* Sections */
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .section-title-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .section-title { font-size: clamp(22px, 2.5vw, 28px); font-weight: 800; letter-spacing: -0.03em; }
+    .section-count { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    /* Filters */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      outline: none;
+      width: 210px;
+    }
+    .search-input:focus { border-color: var(--ink); }
+    .filter-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active,
+    .filter-btn:hover { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+
+    /* Projects Grid (4-col desktop) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .project-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .project-card:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+    .project-card::after,
+    .skill-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(10, 10, 10, 0.08), transparent 60%);
+      transition: opacity 0.2s ease;
+    }
+    .project-card:hover::after,
+    .skill-card:hover::after { opacity: 1; }
+    .project-visual-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .project-visual-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .project-card:hover .project-visual-img { transform: scale(1.04); }
+    .project-status-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .project-status-badge.live { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .project-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .project-head { display: flex; align-items: center; gap: 10px; }
+    .project-logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .project-title { font-size: 15.5px; font-weight: 700; }
+    .project-domain { font-size: 11.5px; color: var(--muted); display: block; }
+    .project-desc { font-size: 13px; color: var(--ink-soft); flex: 1; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+    .gh-stats-row {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 18px;
+    }
+    .skeleton-bar {
+      display: inline-block;
+      height: 11px;
+      width: 110px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #eceef1 25%, #f6f7f9 50%, #eceef1 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.25s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .project-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .project-actions .btn { padding: 6px 12px; font-size: 12px; flex: 1; }
+
+    /* Experience Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 10px; }
+    .timeline-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .timeline-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .timeline-trigger:hover { background: var(--surface); }
+    .timeline-role { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .timeline-company { font-size: 13.5px; color: var(--muted); }
+    .timeline-meta { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); }
+    .timeline-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s var(--ease-out);
+    }
+    .timeline-item.open .timeline-panel { grid-template-rows: 1fr; }
+    .timeline-panel-inner { overflow: hidden; }
+    .timeline-bullets {
+      padding: 0 20px 18px 38px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Education & Skills & Refs */
+    .info-panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .edu-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .edu-row:last-child { border-bottom: none; }
+    .edu-title { font-size: 15.5px; font-weight: 700; }
+    .edu-org { font-size: 13px; color: var(--muted); }
+    .edu-desc { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; max-width: 780px; }
+    .edu-date { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .skill-card {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: #ffffff;
+    }
+    .skill-cat {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ref-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ref-name { font-size: 15px; font-weight: 700; }
+    .ref-role { font-size: 13px; color: var(--muted); }
+    .ref-phone-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .ref-phone { font-size: 13px; font-weight: 600; }
+    .ref-copy-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ref-copy-btn:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    /* Contact Form */
+    .contact-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3vw, 32px);
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+    }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .form-textarea { min-height: 110px; resize: vertical; }
+    .form-input.valid, .form-textarea.valid { border-color: #16a34a; }
+    .form-input.invalid, .form-textarea.invalid { border-color: #dc2626; }
+    .char-counter { font-size: 11px; color: var(--muted); text-align: right; }
+
+    /* Footer */
+    .footer {
+      padding: 24px 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Floating Bottom Dock & 60fps Ghost Mascot */
+    .dock-container {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 200;
+    }
+    .dock-inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+    .ghost-mascot {
+      position: absolute;
+      top: -32px;
+      left: 0;
+      width: 48px;
+      height: 36px;
+      pointer-events: none;
+      transform-origin: center bottom;
+      will-change: transform;
+      z-index: 1;
+    }
+    .ghost-mascot.wink .ghost-eye-right-open {
+      transform: scaleY(0.12);
+      transform-origin: center 18px;
+    }
+    .ghost-eye-happy { opacity: 0; }
+    .ghost-mascot.happy .ghost-eye-open { opacity: 0; }
+    .ghost-mascot.happy .ghost-eye-happy { opacity: 1; }
+    @keyframes ghostBounce {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-9px); }
+      70% { transform: translateY(-2px); }
+    }
+    .ghost-svg.bouncing { animation: ghostBounce 0.42s var(--ease-out); }
+
+    .dock {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px 6px 12px;
+      border-radius: 999px;
+      background: #0a0a0a;
+      color: #ffffff;
+      box-shadow: var(--shadow-lg);
+      z-index: 2;
+    }
+    .dock-pill-highlight {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: transform 0.26s var(--ease-out), width 0.26s var(--ease-out);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .dock-link {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 7px 11px;
+      border-radius: 999px;
+      transition: color 0.15s ease;
+    }
+    .dock-link:hover, .dock-link.active { color: #ffffff; }
+    .dock-divider { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.22); margin: 0 4px; }
+    .dock-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .dock-icon:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .dock-pill {
+      margin-left: 4px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0a0a0a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 22px;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 18px; font-weight: 800; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .lightbox-img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; background: var(--surface); }
+
+    /* Command Palette */
+    .cmd-list { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+    .cmd-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .cmd-item:hover, .cmd-item.selected { background: var(--surface); }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .projects-grid, .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .projects-grid, .skills-grid, .refs-grid, .contact-card, .bento-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-form { grid-template-columns: 1fr; }
+      .dock { max-width: calc(100vw - 20px); overflow-x: auto; }
+      .dock-link { padding: 6px 8px; font-size: 12px; }
+    }
+
+    /* Print-Friendly CV */
+    @media print {
+      body { padding-bottom: 0; }
+      .dock-container, .scroll-progress, .sticky-indicator, .toast,
+      .utility-toggle, .cmd-trigger-btn, .compare-section, .contact-form,
+      .modal-backdrop, .btn, .ref-copy-btn { display: none !important; }
+      .timeline-panel { grid-template-rows: 1fr !important; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip" href="#home">Skip to content</a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
-  <header class="nav" id="top">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#home" aria-label="Brian Ezekiel — home">BRIAN&nbsp;EZEKIEL</a>
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
-        <span></span><span></span><span></span>
+  <button type="button" id="stickyIndicator" class="sticky-indicator" aria-label="Active section or scroll to top">
+    <svg class="progress-ring-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <circle class="progress-ring-bg" cx="12" cy="12" r="9"></circle>
+      <circle class="progress-ring-fg" id="progressRingFg" cx="12" cy="12" r="9"></circle>
+    </svg>
+    <span class="mono" id="stickyNum">01</span>
+    <span style="color:var(--border-strong);">/</span>
+    <span id="stickyName">Home</span>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Minimalist Top Header Banner -->
+  <header class="top-banner" id="home">
+    <div class="brand-left">
+      <div class="brand-avatar" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+          <circle cx="32" cy="24" r="11" stroke="#0a0a0a" stroke-width="2.4"/>
+          <path d="M14 54c2-11 9-16 18-16s16 5 18 16" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="28" cy="23" r="1.6" fill="#0a0a0a"/>
+          <circle cx="36" cy="23" r="1.6" fill="#0a0a0a"/>
+          <path d="M28 28c2 2 6 2 8 0" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Brian Onyango Ezekiel</div>
+        <div class="brand-contacts">
+          <button type="button" class="banner-copy-btn" data-copy="+254 700 911 507" data-label="Phone copied">📞 +254 700 911 507</button>
+          <button type="button" class="banner-copy-btn" data-copy="brianonyango229@gmail.com" data-label="Email copied">✉ brianonyango229@gmail.com</button>
+          <a href="https://brnezekiel.me" target="_blank" rel="noopener">🌐 brnezekiel.me</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="banner-right-actions">
+      <button type="button" class="cmd-trigger-btn" id="cmdOpenBtn" aria-label="Open Command Palette">
+        <span>Search</span>
+        <span class="kbd-pill">⌘K</span>
       </button>
-      <nav class="links" id="navLinks" aria-label="Sections">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#resume">Resume</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#proof">Proof</a>
-        <a href="blog.html">Blog</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="nav-phone" href="tel:+254700911507">+254 700 911 507</a>
-      <button class="icon-btn" id="searchBtn" aria-label="Search site">⌕</button>
+      <span class="banner-badge">DATA SCIENCE</span>
     </div>
   </header>
 
-  <main>
-    <!-- HOME -->
-    <section class="hero" id="home">
-      <canvas class="hero-3d" id="hero3d" aria-hidden="true"></canvas>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker"><span id="greet">Welcome</span> · <span id="nTime">--:--</span> in Nairobi</p>
-          <p class="avail"><span class="dot" aria-hidden="true"></span><span id="availTxt">Open to remote work</span> · <strong id="expYears">3+</strong> yrs experience</p>
-          <h1 class="hover-underline">BRIAN<br>EZEKIEL</h1>
-          <p class="hero-role"><span id="roleTyper">AI Evaluation &amp; Red Teaming Specialist</span><span class="caret" aria-hidden="true"></span></p>
-          <p class="hero-sub" id="heroSub">I design adversarial safety evaluations for frontier AI agents and keep annotation pipelines honest.</p>
-          <div class="hero-cta">
-            <a class="btn magnet" href="Brian-Ezekiel-CV.pdf" download>Download CV <small id="cvSize"></small></a>
-            <a class="btn ghost magnet" href="#portfolio">Portfolio</a>
-          </div>
-          <div class="socials" aria-label="Profiles">
-            <a href="https://github.com/BrnEzekiel" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            </a>
-            <a href="mailto:brianonyango229@gmail.com" aria-label="Email">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
-            </a>
-            <a href="tel:+254700911507" aria-label="Phone">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
-            </a>
-          </div>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="eyebrow">
+      <span id="liveClock" class="mono">--:-- EAT</span>
+      <span>·</span>
+      <span>Nairobi, Kenya</span>
+      <div class="availability-wrap">
+        <button type="button" class="live-pill" id="availBtn" aria-expanded="false">
+          <span class="live-pill-dot"></span>
+          Open to Remote Opportunities
+        </button>
+        <div class="availability-popover" id="availPopover" role="dialog" aria-label="Availability details">
+          <div style="font-size:13px; font-weight:700; margin-bottom:6px;">Current Availability</div>
+          <div class="avail-row"><span style="color:var(--muted);">Timezone</span><strong class="mono">EAT (UTC+3)</strong></div>
+          <div class="avail-row"><span style="color:var(--muted);">Response</span><strong>&lt; 24 hrs</strong></div>
+          <div class="avail-row"><span style="color:var(--muted);">Engagement</span><strong>Remote · Contract</strong></div>
+          <div class="avail-row"><span style="color:var(--muted);">Focus</span><strong>AI, Data &amp; Web</strong></div>
         </div>
       </div>
-      <a class="scroll-cue" href="#about" aria-label="Scroll to about section"><span></span></a>
-    </section>
+    </div>
 
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="wrap about-grid rv-group">
-        <div class="rv">
-          <h2>ABOUT</h2>
-          <p class="about-email"><a href="mailto:brianonyango229@gmail.com">brianonyango229@gmail.com</a></p>
-          <p>AI evaluation specialist with hands-on experience in LLM red teaming, multilingual data annotation, and customer operations. Currently designing adversarial safety evaluations for frontier AI agents while supporting AI annotation workflows.</p>
-          <p>Background spanning AI, healthcare, logistics, and digital services — calm, precise, and at home in remote-first teams.</p>
-          <dl class="about-facts">
-            <div><dt>Location</dt><dd>Nairobi, Kenya</dd></div>
-            <div><dt>Education</dt><dd>B.Sc. Computer Science, Kirinyaga University (in progress)</dd></div>
-            <div><dt>Certificate</dt><dd>Google Data Analytics, Coursera (2024)</dd></div>
-          </dl>
-          <div class="more-wrap">
-            <p class="more" id="bioMore">Day to day I split my time between freelance red teaming for Alice Collective, AI annotation with Multimango (RWS), and my computer science degree — so I see frontier-model safety from the builder's, the annotator's, and the student's angle at once.</p>
-            <button class="text-btn" id="bioMoreBtn" aria-expanded="false">Read more</button>
-          </div>
-          <ul class="facts-row">
-            <li>Nairobi, Kenya</li><li>EAT (UTC+3)</li><li>Remote-first</li><li>Replies within a day</li>
-          </ul>
-          <ul class="langs">
-            <li>English<span class="dots" data-n="5"></span></li>
-            <li>Kiswahili<span class="dots" data-n="5"></span></li>
-          </ul>
-          <p class="learning"><strong>Currently learning:</strong> advanced adversarial eval techniques for frontier agents</p>
-          <ul class="values">
-            <li>Precision</li><li>Honesty</li><li>Speed</li>
-          </ul>
-          <ol class="journey">
-            <li><b>2022</b> BSc begins + computer cert</li>
-            <li><b>2023</b> Café tech → clinic front desk</li>
-            <li><b>2024</b> Analytics cert → Powwater ops</li>
-            <li><b>2026</b> RWS annotator → Alice red teamer</li>
-          </ol>
-          <ul class="hl-links">
-            <li><a href="#resume">Skills &amp; education ↓</a></li>
-            <li><a href="#portfolio">4 shipped projects ↓</a></li>
-            <li><a href="Brian-Ezekiel-CV.pdf" download>CV download</a></li>
-          </ul>
+    <h1 class="hero-title">Detail-obsessed problem solver turning complex ideas into reliable software &amp; safer AI.</h1>
+    <p class="hero-bio">
+      I'm a Computer Science student, builder, and systems thinker based in Nairobi, Kenya. Whether I'm stress-testing how technology behaves under edge cases, making sense of messy data, or engineering clean full-stack web apps from scratch, I care deeply about precision, clarity, and products that actually work for real people. Calm under pressure, quick to learn, and built for remote-first teams.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://brnezekiel.me/Brian-Ezekiel-CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download CV (PDF)</a>
+      <a href="#contact" class="btn btn-secondary">Get in touch</a>
+      <a href="https://github.com/BrnEzekiel" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
+    </div>
+
+    <!-- Asymmetric Bento KPI Grid -->
+    <div class="bento-kpi-grid" aria-label="Career highlights">
+      <div class="bento-cell">
+        <span class="bento-cell-title">Status &amp; Base</span>
+        <span class="bento-value mono" id="bentoClock" style="font-size:20px;">--:-- EAT</span>
+        <span class="bento-sub">Nairobi, Kenya · Remote-first ready</span>
+      </div>
+      <div class="bento-cell">
+        <span class="bento-cell-title">Shipped</span>
+        <span class="bento-value" data-count-target="5" data-count-suffix="+ Live">0</span>
+        <span class="bento-sub">Production Web, Mobile &amp; Bot Products</span>
+      </div>
+      <div class="bento-cell">
+        <span class="bento-cell-title">Volume</span>
+        <span class="bento-value" data-count-target="1000" data-count-suffix="s+ Evals">0</span>
+        <span class="bento-sub">Multilingual AI &amp; Red-Team Reviews</span>
+      </div>
+      <div class="bento-cell">
+        <span class="bento-cell-title">Impact</span>
+        <span class="bento-value" data-count-target="15" data-count-suffix="% Lift">0</span>
+        <span class="bento-sub">Repeat Order Growth at Powwater Ltd</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-shell">
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 class="section-title">Featured Projects</h2>
+          <span class="section-count">4 production builds</span>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="projectSearch" class="search-input" placeholder="Search projects..." aria-label="Search projects" />
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="TypeScript">TypeScript</button>
+          <button type="button" class="filter-btn" data-filter="React">React</button>
+          <button type="button" class="filter-btn" data-filter="Firebase">Firebase</button>
         </div>
       </div>
+      <div class="projects-grid" id="projectsGrid"></div>
     </section>
 
-    <!-- RESUME -->
-    <section class="section alt" id="resume">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <h2>RESUME</h2>
-          <div class="cv-btns">
-            <a class="btn small" href="Brian-Ezekiel-CV.pdf" download>CV (PDF)</a>
-            <a class="btn small ghost" href="Brian-Ezekiel-CV.docx" download>CV (DOCX)</a>
+    <!-- Education & Certifications -->
+    <section class="section" id="education">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 class="section-title">Education &amp; Certifications</h2>
+          <span class="section-count">Academic &amp; professional credentials</span>
+        </div>
+      </div>
+      <div class="info-panel">
+        <div class="edu-row">
+          <div>
+            <div class="edu-title">B.Sc. Computer Science (in progress)</div>
+            <div class="edu-org">Kirinyaga University</div>
+            <div class="edu-desc">Coursework in programming, information systems, and database management, building toward a career in AI systems and data.</div>
           </div>
+          <span class="edu-date mono">2022 – Present</span>
         </div>
-        <div class="resume-grid rv-group">
-          <div class="rv">
-            <h3>Technical skills</h3>
-            <ul class="bars">
-              <li><span class="bar-label">LLM Evaluation <button class="endorse" data-skill="llm-eval">Endorse · <b>0</b></button></span><span class="bar" data-level="92"><span></span></span></li>
-              <li><span class="bar-label">Red Teaming <button class="endorse" data-skill="red-team">Endorse · <b>0</b></button></span><span class="bar" data-level="88"><span></span></span></li>
-              <li><span class="bar-label">Data Annotation <button class="endorse" data-skill="data-anno">Endorse · <b>0</b></button></span><span class="bar" data-level="90"><span></span></span></li>
-              <li><span class="bar-label">YAML Task Design <button class="endorse" data-skill="yaml">Endorse · <b>0</b></button></span><span class="bar" data-level="82"><span></span></span></li>
-              <li><span class="bar-label">SQL Basics <button class="endorse" data-skill="sql">Endorse · <b>0</b></button></span><span class="bar" data-level="70"><span></span></span></li>
-              <li><span class="bar-label">Tableau <button class="endorse" data-skill="tableau">Endorse · <b>0</b></button></span><span class="bar" data-level="65"><span></span></span></li>
-            </ul>
-            <h3>Tools</h3>
-            <ul class="chips">
-              <li>AgenticVerse</li><li>MS Office</li><li>E-Citizen</li>
-              <li>Spreadsheets</li><li>R</li><li>Git &amp; GitHub</li>
-            </ul>
-            <div class="marquee" aria-hidden="true"><div class="mq-track"><span>AgenticVerse · YAML · SQL · Tableau · R · MS Office · E-Citizen · Git &amp; GitHub · Spreadsheets ·&nbsp;</span><span>AgenticVerse · YAML · SQL · Tableau · R · MS Office · E-Citizen · Git &amp; GitHub · Spreadsheets ·&nbsp;</span></div></div>
-            <h3>Skill radar</h3>
-            <canvas class="radar" id="radar" width="300" height="260" aria-label="Radar chart of skill levels"></canvas>
-            <h3>Ask me about</h3>
-            <ul class="chips">
-              <li>Red teaming</li><li>Prompt injection</li><li>Annotation QA</li><li>Side projects</li>
-            </ul>
+        <div class="edu-row">
+          <div>
+            <div class="edu-title">IBM SkillsBuild Artificial Intelligence Certificate</div>
+            <div class="edu-org">IBM SkillsBuild</div>
           </div>
-          <div class="rv">
-            <h3>Education</h3>
-            <ul class="edu">
-              <li><strong>B.Sc. Computer Science (in progress)</strong><span>Kirinyaga University · 2022 – Present <em class="pill">In progress</em></span><p>Programming, information systems, and database management — building toward AI systems and data.</p></li>
-              <li><strong>Google Data Analytics Certificate</strong><span>Coursera · 2024</span><p>Data cleaning, analysis, and visualization with spreadsheets, SQL, Tableau, and R.</p></li>
-              <li><strong>Certificate in Computer Studies (Distinction)</strong><span>Green Africa Global Foundation · 2022</span><p>Computer packages, internet research, and digital productivity tools.</p></li>
-              <li><strong>Kenya Certificate of Secondary Education (B Plain)</strong><span>Kisumu Boys' High School · 2018 – 2022</span><p>Graduated with a B plain — the foundation for university computer science.</p></li>
-            </ul>
-            <ul class="certs">
-              <li><a href="https://www.coursera.org/professional-certificates/google-data-analytics" target="_blank" rel="noopener">Google · Data Analytics</a></li>
-              <li><a href="https://www.kyu.ac.ke" target="_blank" rel="noopener">Kirinyaga University</a></li>
-              <li>Green Africa Global Foundation</li>
-            </ul>
-            <h3>What can I do?</h3>
-            <div class="services">
-              <div class="svc">
-                <button class="svc-btn" aria-expanded="false"><span class="svc-arrow" aria-hidden="true">›</span>Adversarial eval &amp; red-team task design</button>
-                <div class="svc-panel"><p>End-to-end red-team tasks: attack narrative, seeded personas and context, success criteria — iterated against frontier models until they bite.</p></div>
-              </div>
-              <div class="svc">
-                <button class="svc-btn" aria-expanded="false"><span class="svc-arrow" aria-hidden="true">›</span>Prompt-injection scenario authoring</button>
-                <div class="svc-panel"><p>Production YAML scenarios with entities, plant data, deterministic verifiers, and model-graded rubrics on the AgenticVerse platform.</p></div>
-              </div>
-              <div class="svc">
-                <button class="svc-btn" aria-expanded="false"><span class="svc-arrow" aria-hidden="true">›</span>LLM output annotation &amp; QA</button>
-                <div class="svc-panel"><p>Review of text-to-speech and conversational AI outputs against rubrics — consistent labels and documented edge cases.</p></div>
-              </div>
-              <div class="svc">
-                <button class="svc-btn" aria-expanded="false"><span class="svc-arrow" aria-hidden="true">›</span>Data cleaning, analysis &amp; visualization</button>
-                <div class="svc-panel"><p>Spreadsheet, SQL, Tableau, and R workflows: cleaning, analysis, and charts that answer the question. Google Data Analytics certified.</p></div>
-              </div>
-              <div class="svc">
-                <button class="svc-btn" aria-expanded="false"><span class="svc-arrow" aria-hidden="true">›</span>Multilingual dataset review</button>
-                <div class="svc-panel"><p>Quality and guideline-adherence review across multilingual conversational datasets for model improvement.</p></div>
-              </div>
-            </div>
+          <span class="edu-date mono">Dec 2026</span>
+        </div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-title">Google Data Analytics Professional Certificate</div>
+            <div class="edu-org">Coursera</div>
+            <div class="edu-desc">Data cleaning, analysis, and visualization with spreadsheets, SQL, Tableau, and R.</div>
           </div>
+          <span class="edu-date mono">2024</span>
         </div>
-        <div class="stats rv-group">
-          <div class="stat rv"><strong data-count="15" data-suffix="%">15%</strong><span>repeat-order lift at Powwater</span></div>
-          <div class="stat rv"><strong data-count="50" data-suffix="%">50%</strong><span>dev attack-success on eval v4</span></div>
-          <div class="stat rv"><strong data-count="4" data-suffix="">4</strong><span>live projects shipped</span></div>
-          <div class="stat rv"><strong data-count="2" data-suffix="">2</strong><span>active AI contracts</span></div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-title">Power Learn Project (PLP) Academy — Software Development Cohort</div>
+            <div class="edu-org">Power Learn Project</div>
+          </div>
+          <span class="edu-date mono">July 2025</span>
         </div>
-        <div class="shelf rv">
-          <h3>Hackathons</h3>
-          <ul>
-            <li><a href="https://github.com/BrnEzekiel/July2025Cohort-Hackathon1" target="_blank" rel="noopener">July2025Cohort-Hackathon1</a></li>
-            <li><a href="https://github.com/BrnEzekiel/julyhackathon2025" target="_blank" rel="noopener">julyhackathon2025</a></li>
-          </ul>
+        <div class="edu-row">
+          <div>
+            <div class="edu-title">Certificate in Computer Studies (Distinction)</div>
+            <div class="edu-org">Green Africa Global Foundation</div>
+            <div class="edu-desc">Computer packages, internet research, and digital productivity tools.</div>
+          </div>
+          <span class="edu-date mono">2022</span>
         </div>
-        <p class="continuity muted rv">Continuously engaged across study and work since 2022.</p>
+        <div class="edu-row">
+          <div>
+            <div class="edu-title">Kenya Certificate of Secondary Education (B Plain)</div>
+            <div class="edu-org">Kisumu Boys' High School</div>
+          </div>
+          <span class="edu-date mono">2018 – 2022</span>
+        </div>
       </div>
     </section>
 
-    <!-- PORTFOLIO -->
-    <section class="section" id="portfolio">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <h2>PORTFOLIO</h2>
-          <div class="filters" role="group" aria-label="Filter projects">
-            <button class="chip-btn active" data-filter="all">All</button>
-            <button class="chip-btn" data-filter="web">Web</button>
-            <button class="chip-btn" data-filter="apps">Apps</button>
-          </div>
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 class="section-title">Technical Skills Matrix</h2>
+          <span class="section-count">4 core domains</span>
         </div>
-        <div class="spot rv">
-          <div><p class="card-tag">Featured project</p><h3>VoxResearch — voice-first AI research</h3><p class="muted">Ask by voice, get cited answers. Live in production.</p></div>
-          <a class="btn small magnet pulse" href="https://voxresearch-app.vercel.app" target="_blank" rel="noopener">Open live site</a>
-        </div>
-        <div class="proj-tools rv">
-          <input type="search" id="projSearch" placeholder="Search projects…" aria-label="Search projects">
-          <select id="projSort" aria-label="Sort projects">
-            <option value="featured">Sort: Featured</option>
-            <option value="az">Sort: A–Z</option>
-          </select>
-        </div>
-        <div class="tech-row rv" role="group" aria-label="Filter by technology">
-          <button class="chip-btn active" data-tech="all">All tech</button>
-          <button class="chip-btn" data-tech="typescript">TypeScript</button>
-          <button class="chip-btn" data-tech="react">React</button>
-          <button class="chip-btn" data-tech="firebase">Firebase</button>
-          <button class="chip-btn" data-tech="nestjs">NestJS</button>
-        </div>
-        <div class="cards rv-group" id="cards">
-          <article class="card rv" data-tags="web" data-tech="typescript react nestjs" data-featured="1" data-repo="BrnEzekiel/doorgo-api" data-shots="shot-doorgo.png,img-doorgo.png" data-video="" data-title="DoorGo" data-body="Property and hostel platform, live in production: browse hostels, book units, pay rent and utility bills, and raise maintenance requests. Frontend deployed on Vercel, backed by the doorgo-api NestJS + Prisma service." data-problem="Tenants, landlords, and service providers juggle disjoint, informal channels." data-process="Vercel-deployed frontend over the doorgo-api NestJS service: hostels, bookings, rent payments, maintenance requests." data-result="A live hub connecting tenants, landlords, and service providers in one trusted place." data-link="https://doorgo.vercel.app" data-link-label="Open live site" data-repo-link="https://github.com/BrnEzekiel/doorgo-api">
-            <div class="thumb t1" aria-hidden="true"><picture><source srcset="img-doorgo.webp" type="image/webp"><img src="img-doorgo.png" alt=""></picture></div>
-            <div class="card-body">
-              <p class="card-tag">Web · Live on Vercel</p>
-              <h3>DoorGo</h3>
-              <p>Property and hostel platform: bookings, rent payments, maintenance.</p>
-              <p class="techs"><button data-tech="typescript">TypeScript</button><button data-tech="react">React</button><button data-tech="nestjs">NestJS</button></p>
-              <p class="gh-line" data-gh="BrnEzekiel/doorgo-api"><span class="gh-stars">★ …</span> · <img class="badge" src="https://img.shields.io/github/languages/top/BrnEzekiel/doorgo-api" alt="Top language" loading="lazy" onerror="var l=this.parentNode;this.remove();if(!l.textContent.trim())l.remove();"></p>
-              <button class="text-btn">Details</button>
-            </div>
-          </article>
-          <article class="card rv" data-tags="apps" data-tech="typescript" data-featured="2" data-repo="BrnEzekiel/StoryNest" data-shots="img-storynest.png" data-video="" data-title="StoryNest" data-body="Story-sharing app: mobile client plus web deploy and a Render-hosted backend. Shipped login, story reading, and release automation with over-the-air updates so users stop reinstalling APKs per release." data-problem="Stories scattered across chats and notes with no reading home." data-process="Mobile client plus web deploy and a Render-hosted backend, with over-the-air release updates." data-result="Shipped login, story reading, and hands-free updates for readers." data-link="https://github.com/BrnEzekiel/StoryNest" data-link-label="View on GitHub" data-repo-link="">
-            <div class="thumb t2" aria-hidden="true"><picture><source srcset="img-storynest.webp" type="image/webp"><img src="img-storynest.png" alt=""></picture></div>
-            <div class="card-body">
-              <p class="card-tag">App · TypeScript</p>
-              <h3>StoryNest</h3>
-              <p>Story-sharing app with mobile, web, and backend releases.</p>
-              <p class="techs"><button data-tech="typescript">TypeScript</button></p>
-              <p class="gh-line" data-gh="BrnEzekiel/StoryNest"><span class="gh-stars">★ …</span> · <img class="badge" src="https://img.shields.io/github/languages/top/BrnEzekiel/StoryNest" alt="Top language" loading="lazy" onerror="var l=this.parentNode;this.remove();if(!l.textContent.trim())l.remove();"></p>
-              <button class="text-btn">Details</button>
-            </div>
-          </article>
-          <article class="card rv" data-tags="web" data-tech="react firebase" data-featured="3" data-repo="" data-shots="shot-dental.png,img-dental.png" data-video="" data-title="Executive Dental" data-body="Clinic website built with React, Vite, and Firebase (hosting + Firestore): services, patient flows, and admin-managed content. Deployed and live in production." data-problem="The clinic needed a credible online front door for patients." data-process="React + Vite + Firebase site: services, patient flows, admin-managed content." data-result="A live production site serving the clinic's patients." data-link="https://executivedental.web.app" data-link-label="Open live site" data-repo-link="">
-            <div class="thumb t3" aria-hidden="true"><picture><source srcset="img-dental.webp" type="image/webp"><img src="img-dental.png" alt=""></picture></div>
-            <div class="card-body">
-              <p class="card-tag">Web · React + Firebase</p>
-              <h3>Executive Dental</h3>
-              <p>Dental clinic website, live in production.</p>
-              <p class="techs"><button data-tech="react">React</button><button data-tech="firebase">Firebase</button></p>
-              <p class="gh-line independent">Independent client build · code on request</p>
-              <button class="text-btn">Details</button>
-            </div>
-          </article>
-          <article class="card rv" data-tags="web" data-tech="react" data-featured="4" data-repo="BrnEzekiel/VoxResearch" data-shots="img-vox.png" data-video="" data-title="VoxResearch" data-body="Voice-first AI research assistant: ask by voice or text in English, Kiswahili, or Sheng and get cited answers with 120+ auto visualizations, PDF export, and offline voice input. Live in production." data-problem="Research tools ignore African languages and bury answers without sources." data-process="React + FastAPI app on Vercel and Render: Meta LLM answer synthesis, 120+ chart detectors, voice transcription, device-level quotas." data-result="A live research assistant with mandatory citations, built for the Kiroween 2026 hackathon." data-link="https://voxresearch-app.vercel.app" data-link-label="Open live site" data-repo-link="https://github.com/BrnEzekiel/VoxResearch">
-            <div class="thumb t4" aria-hidden="true"><img src="img-vox.png" alt=""></div>
-            <div class="card-body">
-              <p class="card-tag">Web · AI research</p>
-              <h3>VoxResearch</h3>
-              <p>Voice-first AI research with citations, live in production.</p>
-              <p class="techs"><button data-tech="react">React</button></p>
-              <p class="gh-line" data-gh="BrnEzekiel/VoxResearch"><span class="gh-stars">★ …</span> · <img class="badge" src="https://img.shields.io/github/languages/top/BrnEzekiel/VoxResearch" alt="Top language" loading="lazy" onerror="var l=this.parentNode;this.remove();if(!l.textContent.trim())l.remove();"></p>
-              <button class="text-btn">Details</button>
-            </div>
-          </article>
-        </div>
-        <p class="viewed muted rv" id="viewedLine"></p>
       </div>
+      <div class="skills-grid" id="skillsGrid"></div>
     </section>
 
-    <!-- PROOF -->
-    <section class="section" id="proof">
-      <div class="wrap">
-        <div class="sec-head rv"><h2>PROOF</h2></div>
-        <div class="proof-grid">
-          <div class="rv">
-            <h3>References</h3>
-            <div class="refcar" id="refCar">
-              <blockquote class="ref on"><p>Available as a professional referee.</p><footer><strong>Montel Kinyua</strong><span>Director of Operations, WaterPap Ltd · +254 798 844 488</span></footer></blockquote>
-              <blockquote class="ref"><p>Available as a professional referee.</p><footer><strong>Dr. Markau</strong><span>Dentist, Gertrude's Children's Hospital · +254 789 107 272</span></footer></blockquote>
-              <blockquote class="ref"><p>Available as a professional referee.</p><footer><strong>Elias Ikobwa</strong><span>Director, Glorious Cyber Café · +254 718 591 400</span></footer></blockquote>
-            </div>
-            <div class="ref-nav"><button class="chip-btn" id="refPrev" aria-label="Previous reference">←</button><button class="chip-btn" id="refNext" aria-label="Next reference">→</button></div>
+    <!-- References -->
+    <section class="section" id="references">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 class="section-title">References</h2>
+          <span class="section-count">Verified contacts</span>
+        </div>
+      </div>
+      <div class="refs-grid">
+        <div class="ref-card">
+          <span class="ref-name">Montel Kinyua</span>
+          <span class="ref-role">Director of Operations, WaterPap Ltd</span>
+          <div class="ref-phone-row">
+            <a href="tel:+254798844488" class="ref-phone mono">+254 798 844 488</a>
+            <button type="button" class="ref-copy-btn" data-copy="+254 798 844 488" data-label="Montel Kinyua phone copied">Copy</button>
           </div>
-          <div class="rv">
-            <h3>Clients &amp; employers</h3>
-            <ul class="logowall">
-              <li><picture><source srcset="img-doorgo.webp" type="image/webp"><img src="img-doorgo.png" alt="DoorGo" loading="lazy"></picture></li>
-              <li><picture><source srcset="img-dental.webp" type="image/webp"><img src="img-dental.png" alt="Executive Dental Clinic" loading="lazy"></picture></li>
-              <li><picture><source srcset="img-storynest.webp" type="image/webp"><img src="img-storynest.png" alt="StoryNest" loading="lazy"></picture></li>
-              <li class="txt">Alice Collective</li>
-            </ul>
-            <p class="press muted">Press kit available on request — just ask.</p>
+        </div>
+        <div class="ref-card">
+          <span class="ref-name">Dr. Markau</span>
+          <span class="ref-role">Dentist, Gertrude's Children's Hospital</span>
+          <div class="ref-phone-row">
+            <a href="tel:+254789107272" class="ref-phone mono">+254 789 107 272</a>
+            <button type="button" class="ref-copy-btn" data-copy="+254 789 107 272" data-label="Dr. Markau phone copied">Copy</button>
           </div>
-          <div class="rv">
-            <h3>On GitHub</h3>
-            <div class="ghcard" id="ghCard"><img src="https://github.com/BrnEzekiel.png" alt="GitHub avatar" loading="lazy" onerror="this.remove()"><span><a href="https://github.com/BrnEzekiel" target="_blank" rel="noopener">@BrnEzekiel</a> · repos &amp; contributions on GitHub</span></div>
-            <img class="activity" src="https://github-readme-activity-graph.vercel.app/graph?username=BrnEzekiel&theme=react-dark&hide_border=true" alt="GitHub contribution activity graph" loading="lazy" onerror="this.remove();document.getElementById('ghGraphAlt').hidden=false;">
-            <p class="muted graph-alt" id="ghGraphAlt" hidden><a href="https://github.com/BrnEzekiel" target="_blank" rel="noopener">View my contribution graph on GitHub →</a></p>
+        </div>
+        <div class="ref-card">
+          <span class="ref-name">Elias Ikobwa</span>
+          <span class="ref-role">Director, Glorious Cyber Café</span>
+          <div class="ref-phone-row">
+            <a href="tel:+254718591400" class="ref-phone mono">+254 718 591 400</a>
+            <button type="button" class="ref-copy-btn" data-copy="+254 718 591 400" data-label="Elias Ikobwa phone copied">Copy</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BLOG -->
-    <section class="section" id="blog">
-      <div class="wrap">
-        <div class="sec-head rv"><h2>BLOG</h2><a class="btn small ghost" href="blog.html">All posts</a></div>
-        <div class="cards rv-group">
-          <article class="card rv"><div class="card-body"><p class="card-tag">Red teaming · 3 min</p><h3>How I red-team an AI agent</h3><p>My loop: map the surface, plant the trap, measure the bite.</p><a class="text-btn" href="post-redteam.html">Read post</a></div></article>
-          <article class="card rv"><div class="card-body"><p class="card-tag">Annotation · 3 min</p><h3>From annotation to adversarial evals</h3><p>What labeling thousands of outputs taught me about breaking models.</p><a class="text-btn" href="post-annotation.html">Read post</a></div></article>
-          <article class="card rv"><div class="card-body"><p class="card-tag">Craft · 2 min</p><h3>A CV verified by code, not eyeballs</h3><p>Every text item machine-checked inside the page frame.</p><a class="text-btn" href="post-cv.html">Read post</a></div></article>
-          <article class="card rv"><div class="card-body"><p class="card-tag">Kiroween · X thread</p><h3>Specs beat vibes</h3><p>How writing a spec first took VoxResearch from idea to 50+ features.</p><a class="text-btn" href="https://x.com/BrnEzekiel/status/2126291496546558037" target="_blank" rel="noopener">Read on X</a></div></article>
-          <article class="card rv"><div class="card-body"><p class="card-tag">Kiroween · 5 min</p><h3>How Kiro's spec-first workflow built my hackathon app</h3><p>Specs, steering docs, and hooks — the workflow behind VoxResearch.</p><a class="text-btn" href="https://medium.com/@brianonyango229/how-kiros-spec-first-workflow-built-my-hackathon-app-7c67c3c0268a" target="_blank" rel="noopener">Read on Medium</a></div></article>
+    <!-- Contact -->
+    <section class="section" id="contact" style="border-bottom:none;">
+      <div class="contact-card">
+        <div>
+          <h2 class="section-title" style="margin-bottom:8px;">Let's work together</h2>
+          <p style="font-size:14px; color:var(--muted); margin-bottom:18px;">Available for remote AI evaluation, LLM red teaming, multilingual annotation QA, and full-stack web projects.</p>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:13.5px;">
+            <a href="mailto:brianonyango229@gmail.com"><strong>Email:</strong> brianonyango229@gmail.com</a>
+            <a href="tel:+254700911507"><strong>Phone:</strong> +254 700 911 507</a>
+            <span><strong>Location:</strong> Nairobi, Kenya (EAT / UTC+3)</span>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section alt" id="contact">
-      <div class="wrap contact-grid rv-group">
-        <div class="rv">
-          <h2>CONTACT</h2>
-          <p class="muted">Prefer email — fastest way to reach me.</p>
-          <ul class="contact-rows">
-            <li><strong>Email</strong><span><a href="mailto:brianonyango229@gmail.com">brianonyango229@gmail.com</a> <button class="mini-btn" data-copy="brianonyango229@gmail.com">Copy</button></span></li>
-            <li><strong>Phone</strong><span><a href="tel:+254700911507">+254 700 911 507</a> <button class="mini-btn" data-copy="+254700911507">Copy</button></span></li>
-            <li><strong>WhatsApp</strong><a href="https://wa.me/254700911507" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
-            <li><strong>GitHub</strong><a href="https://github.com/BrnEzekiel" target="_blank" rel="noopener">github.com/BrnEzekiel</a></li>
-            <li><strong>Location</strong><span>Nairobi, Kenya</span></li>
-          </ul>
-          <p class="resp-badge"><span class="dot" aria-hidden="true"></span>Replies within a day</p>
-          <ul class="chips">
-            <li>Upwork — profile on request</li><li>Fiverr — profile on request</li>
-          </ul>
-          <p class="dl-row"><a href="proposal.html">Proposal template</a> · <a href="process.html">Process one-pager</a></p>
-          <p class="muted small">Two revision rounds included on every engagement.</p>
-        </div>
-        <form id="contactForm" class="rv" novalidate>
-          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
-          <label>Your email<input type="email" name="email" autocomplete="email" required></label>
-          <label>Purpose<select name="topic"><option>Freelance project</option><option>Annotation work</option><option>Book a call</option><option>Just saying hi</option></select></label>
-          <label>Message<textarea name="message" rows="5" required></textarea></label>
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="form-note" id="formNote" role="status"></p>
-          <button class="btn magnet" type="submit">Send message</button>
-          <p class="privacy muted small">Your details go only to my inbox — never shared, never listed.</p>
-        </form>
-      </div>
-      <div class="wrap">
-        <div class="faq rv">
-          <h3>Questions, answered</h3>
-          <div class="svc"><button class="svc-btn" aria-expanded="false"><span class="svc-arrow" aria-hidden="true">›</span>How fast can you start?</button><div class="svc-panel"><p>Usually within a week for annotation and eval work; larger builds depend on scope — ask and I'll give you a date.</p></div></div>
-          <div class="svc"><button class="svc-btn" aria-expanded="false"><span class="svc-arrow" aria-hidden="true">›</span>How do we work together?</button><div class="svc-panel"><p>Short written brief, milestones with demos, async updates on your channel of choice. See the process one-pager for the full flow.</p></div></div>
-          <div class="svc"><button class="svc-btn" aria-expanded="false"><span class="svc-arrow" aria-hidden="true">›</span>Are you available for calls?</button><div class="svc-panel"><p>Yes — pick "Book a call" in the form above and suggest two times (EAT). I confirm within a day.</p></div></div>
-          <div class="svc"><button class="svc-btn" aria-expanded="false"><span class="svc-arrow" aria-hidden="true">›</span>Do you work remotely?</button><div class="svc-panel"><p>Exclusively — Nairobi-based, remote-first, comfortable across time zones.</p></div></div>
-        </div>
-        <form class="newsletter rv" id="newsForm" novalidate>
-          <label>Occasional updates, no spam.<span class="news-row"><input type="email" name="email" placeholder="you@example.com" aria-label="Email for newsletter" required><button class="btn small" type="submit">Subscribe</button></span></label>
-          <p class="form-note" id="newsNote" role="status"></p>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label class="form-label" for="senderName">Name</label>
+            <input class="form-input" id="senderName" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="senderEmail">Email</label>
+            <input class="form-input" id="senderEmail" type="email" placeholder="you@company.com" required />
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="senderMessage">Message</label>
+            <textarea class="form-textarea" id="senderMessage" maxlength="1000" placeholder="Tell me about the project or role..." required></textarea>
+            <span class="char-counter mono" id="msgCharCounter">0 / 1000</span>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary" style="width:fit-content;">Send Message</button>
+          </div>
         </form>
       </div>
     </section>
 
+    <footer class="footer">
+      <span>© 2026 Brian Onyango Ezekiel · brnezekiel.me</span>
+      <span>Zero frameworks · Single-file HTML/CSS/JS</span>
+    </footer>
   </main>
 
-  <footer>
-    <div class="wrap foot-inner">
-      <p>© <span id="year">2026</span> Brian Ezekiel · Nairobi, Kenya · <span id="backName"></span></p>
-      <div class="settings">
-        <button class="mini-btn" id="themeBtn" aria-label="Toggle light mode">☾/☀</button>
-        <span class="acc-pick" role="group" aria-label="Accent color"><button data-acc="#35a7ff" style="--sw:#35a7ff" aria-label="Blue accent"></button><button data-acc="#4cc38a" style="--sw:#4cc38a" aria-label="Green accent"></button><button data-acc="#d9a441" style="--sw:#d9a441" aria-label="Amber accent"></button></span>
-        <button class="mini-btn" id="fontDown" aria-label="Smaller text">A−</button>
-        <button class="mini-btn" id="fontUp" aria-label="Larger text">A+</button>
-        <button class="mini-btn" id="langBtn">SW</button>
+  <!-- Floating Bottom Dock & 60fps Ghost Mascot -->
+  <div class="dock-container">
+    <div class="dock-inner" id="dockInner">
+      <div class="ghost-mascot" id="ghostMascot" aria-hidden="true">
+        <svg class="ghost-svg" id="ghostSvg" viewBox="0 0 48 36" width="48" height="36">
+          <path d="M8 36 C8 14, 14 4, 24 4 C34 4, 40 14, 40 36 Z" fill="#ffffff" stroke="#0a0a0a" stroke-width="2.4" />
+          <g>
+            <ellipse class="ghost-eye-open" cx="17.5" cy="18" rx="4.4" ry="5.4" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.6" />
+            <circle class="ghost-eye-open" id="pupilLeft" cx="17.5" cy="18" r="2.2" fill="#0a0a0a" />
+            <path class="ghost-eye-happy" d="M13.5 19 Q17.5 14 21.5 19" fill="none" stroke="#0a0a0a" stroke-width="2.1" stroke-linecap="round" />
+          </g>
+          <g>
+            <ellipse class="ghost-eye-open ghost-eye-right-open" cx="30.5" cy="18" rx="4.4" ry="5.4" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.6" />
+            <circle class="ghost-eye-open ghost-eye-right-open" id="pupilRight" cx="30.5" cy="18" r="2.2" fill="#0a0a0a" />
+            <path class="ghost-eye-happy" d="M26.5 19 Q30.5 14 34.5 19" fill="none" stroke="#0a0a0a" stroke-width="2.1" stroke-linecap="round" />
+          </g>
+        </svg>
       </div>
-      <button class="text-btn" id="toTop">Back to top ↑</button>
-    </div>
-  </footer>
-
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-x" id="modalClose" aria-label="Close">×</button>
-      <h3 id="modalTitle"></h3>
-      <div class="mshots" id="mShots"></div>
-      <div class="mvideo" id="mVideo"></div>
-      <p id="modalBody"></p>
-      <dl class="case">
-        <div><dt>Problem</dt><dd id="mProblem"></dd></div>
-        <div><dt>Process</dt><dd id="mProcess"></dd></div>
-        <div><dt>Result</dt><dd id="mResult"></dd></div>
-      </dl>
-      <p class="m-links"><a class="btn small" id="modalLink" href="#">Open</a> <a class="btn small ghost" id="modalRepo" href="#">Code</a> <a class="btn small ghost" href="#contact" id="modalHire">Hire me</a></p>
-      <p class="m-share"><button class="text-btn" id="mShare">Share</button> <button class="text-btn" id="mCopy">Copy link</button></p>
+      <nav class="dock" id="dockNav" aria-label="Primary navigation">
+        <div class="dock-pill-highlight" id="dockPillHighlight" aria-hidden="true"></div>
+        <a href="#home" class="dock-link active" data-section="home">Home</a>
+        <a href="#projects" class="dock-link" data-section="projects">Projects</a>
+        <a href="#education" class="dock-link" data-section="education">Education</a>
+        <a href="#contact" class="dock-link" data-section="contact">Contact</a>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <a href="https://github.com/BrnEzekiel" target="_blank" rel="noopener" class="dock-icon" title="GitHub">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="https://brnezekiel.me/Brian-Ezekiel-CV.pdf" target="_blank" rel="noopener" class="dock-pill" id="dockCvBtn">CV ↓</a>
+      </nav>
     </div>
   </div>
 
-  <div class="search-ov" id="searchOv" aria-hidden="true">
-    <div class="search-box" role="dialog" aria-modal="true" aria-label="Site search">
-      <input id="searchInput" placeholder="Search sections, projects, posts…" aria-label="Search site" autocomplete="off">
-      <ul id="searchRes"></ul>
-      <button class="text-btn" id="searchClose">Close ✕</button>
+  <!-- Case Study Modal -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Project</h3>
+        <button type="button" class="modal-close" data-close-modals aria-label="Close modal">✕</button>
+      </div>
+      <div id="modalBody" style="font-size:14px; color:var(--ink-soft); display:flex; flex-direction:column; gap:12px;"></div>
+      <div id="modalFooter" style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;"></div>
     </div>
   </div>
-  <div class="toast" id="toast" role="status"></div>
-  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
 
-  <script src="hero3d.js" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <!-- Screenshot Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:900px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="lightboxTitle">Screenshot</h3>
+        <button type="button" class="modal-close" data-close-modals aria-label="Close preview">✕</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Project screenshot preview" />
+    </div>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div id="cmdBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:520px;">
+      <input id="cmdInput" class="form-input" type="text" placeholder="Type a command or jump to section..." autocomplete="off" />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        title: "DoorGo",
+        domain: "doorgo.vercel.app",
+        status: "Live",
+        logoBg: "#2563eb",
+        logoText: "DG",
+        image: "https://brnezekiel.me/img-doorgo.webp",
+        fallback: "https://brnezekiel.me/img-doorgo.png",
+        desc: "Property and hostel platform live in production: browse hostels, book units, pay rent/utilities, and raise maintenance requests.",
+        problem: "Tenants, landlords, and service providers juggled informal, fragmented channels.",
+        solution: "Vercel-deployed React frontend backed by a doorgo-api NestJS + Prisma service.",
+        tags: ["TypeScript", "React", "NestJS"],
+        liveUrl: "https://doorgo.vercel.app",
+        githubRepo: "BrnEzekiel/doorgo-api"
+      },
+      {
+        title: "StoryNest",
+        domain: "github.com/BrnEzekiel/StoryNest",
+        status: "Open Source",
+        logoBg: "#16a34a",
+        logoText: "SN",
+        image: "https://brnezekiel.me/img-storynest.webp",
+        fallback: "https://brnezekiel.me/img-storynest.png",
+        desc: "Story-sharing app with mobile client, web deploy, Render backend, and over-the-air release updates.",
+        problem: "Stories were scattered across chats and notes with no dedicated reading home.",
+        solution: "Built login, story reading, and hands-free OTA updates so users skip reinstalling APKs.",
+        tags: ["TypeScript", "Mobile"],
+        liveUrl: "https://github.com/BrnEzekiel/StoryNest",
+        githubRepo: "BrnEzekiel/StoryNest"
+      },
+      {
+        title: "Executive Dental",
+        domain: "executivedental.web.app",
+        status: "Live",
+        logoBg: "#d97706",
+        logoText: "ED",
+        image: "https://brnezekiel.me/img-dental.webp",
+        fallback: "https://brnezekiel.me/img-dental.png",
+        desc: "Dental clinic website and patient booking experience live in production with React and Firebase.",
+        problem: "Patients lacked a clean, fast online booking and clinic discovery page.",
+        solution: "Shipped a responsive React + Firebase client site tailored for mobile bookings.",
+        tags: ["React", "Firebase"],
+        liveUrl: "https://executivedental.web.app",
+        githubRepo: ""
+      },
+      {
+        title: "VoxResearch",
+        domain: "voxresearch-app.vercel.app",
+        status: "Live",
+        logoBg: "#7c3aed",
+        logoText: "VR",
+        image: "https://brnezekiel.me/img-vox.png",
+        fallback: "https://brnezekiel.me/img-vox.png",
+        desc: "Voice-first AI research assistant in English, Kiswahili, and Sheng with mandatory citations and 120+ auto visualizations.",
+        problem: "Research tools ignore African languages and bury answers without verifiable sources.",
+        solution: "React + FastAPI app with voice transcription, PDF export, and device-level quotas.",
+        tags: ["React", "FastAPI", "AI"],
+        liveUrl: "https://voxresearch-app.vercel.app",
+        githubRepo: "BrnEzekiel/VoxResearch"
+      }
+    ];
+
+    const SKILLS = [
+      { category: "AI Evaluation & Safety", items: ["LLM Evaluation", "Red Teaming", "Prompt Injection", "YAML Scenarios", "Rubric Authoring", "Data Annotation", "AgenticVerse"] },
+      { category: "Full-Stack & Mobile", items: ["React", "React Native / Expo", "TypeScript", "JavaScript", "NestJS", "FastAPI", "Prisma ORM", "HTML5 / CSS3"] },
+      { category: "Data & Databases", items: ["SQL", "PostgreSQL", "Supabase", "MySQL", "Firebase", "Tableau", "R", "MS Excel"] },
+      { category: "Tools & Systems", items: ["Python", "C++", "Java", "Git & GitHub", "Vercel", "Render", "Linux", "E-Citizen", "MS Office"] }
+    ];
+
+    // Toast & Clipboard
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+      const ghostSvg = document.getElementById("ghostSvg");
+      if (ghostSvg) {
+        ghostSvg.classList.remove("bouncing");
+        void ghostSvg.offsetWidth;
+        ghostSvg.classList.add("bouncing");
+      }
+    }
+
+    function copyText(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(label || "Copied to clipboard");
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label"));
+        btn.classList.add("copied");
+        setTimeout(() => btn.classList.remove("copied"), 1400);
+      });
+    });
+
+    // Live Clock
+    function updateClock() {
+      try {
+        const str = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Africa/Nairobi",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(new Date()) + " EAT";
+        document.getElementById("liveClock").textContent = str;
+        document.getElementById("bentoClock").textContent = str;
+      } catch (e) {}
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Projects Render & Filter
+    let activeFilter = "all";
+    let searchQuery = "";
+    const projectsGrid = document.getElementById("projectsGrid");
+
+    function renderProjects() {
+      const filtered = PROJECTS.filter((p) => {
+        const matchTag = activeFilter === "all" || p.tags.includes(activeFilter);
+        const hay = (p.title + " " + p.desc + " " + p.tags.join(" ")).toLowerCase();
+        return matchTag && hay.includes(searchQuery);
+      });
+      projectsGrid.innerHTML = filtered.map((p) => {
+        const idx = PROJECTS.indexOf(p);
+        return `
+          <article class="project-card" data-idx="${idx}">
+            <div class="project-visual-wrap" data-lightbox="${idx}" title="Click to zoom">
+              <img class="project-visual-img" src="${p.image}" onerror="this.src='${p.fallback}'" alt="${p.title}" loading="lazy" />
+              <span class="project-status-badge ${p.status === "Live" ? "live" : ""}">${p.status}</span>
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <div class="project-logo-badge" style="background:${p.logoBg}">${p.logoText}</div>
+                <div>
+                  <div class="project-title">${p.title} ↗</div>
+                  <span class="project-domain mono">${p.domain}</span>
+                </div>
+              </div>
+              <p class="project-desc">${p.desc}</p>
+              <div class="tag-row">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+              <div class="gh-stats-row" id="gh-stats-${idx}">
+                ${p.githubRepo ? `<span class="skeleton-bar"></span>` : `<span>Private client build</span>`}
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-primary" href="${p.liveUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open</a>
+                <button type="button" class="btn btn-secondary" data-details="${idx}">Details</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+
+      projectsGrid.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          card.style.setProperty("--mx", `${x}px`);
+          card.style.setProperty("--my", `${y}px`);
+          card.style.transform = `perspective(800px) rotateX(${(((y / r.height) - 0.5) * -5).toFixed(2)}deg) rotateY(${(((x / r.width) - 0.5) * 5).toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+        card.addEventListener("click", () => openProjectModal(Number(card.getAttribute("data-idx"))));
+      });
+      projectsGrid.querySelectorAll("[data-lightbox]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const p = PROJECTS[Number(el.getAttribute("data-lightbox"))];
+          const img = document.getElementById("lightboxImg");
+          img.onerror = () => { img.src = p.fallback; };
+          img.src = p.image;
+          document.getElementById("lightboxTitle").textContent = `${p.title} — Screenshot`;
+          document.getElementById("lightboxModal").classList.add("open");
+        });
+      });
+      projectsGrid.querySelectorAll("[data-details]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openProjectModal(Number(btn.getAttribute("data-details")));
+        });
+      });
+    }
+
+    function fetchGithubStats() {
+      PROJECTS.forEach((p, idx) => {
+        if (!p.githubRepo) return;
+        fetch(`https://api.github.com/repos/${p.githubRepo}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            const el = document.getElementById(`gh-stats-${idx}`);
+            if (!el) return;
+            if (!data) { el.textContent = p.githubRepo; return; }
+            el.textContent = `★ ${data.stargazers_count || 0} · ${data.language || "Code"} · ${new Date(data.updated_at).toLocaleDateString()}`;
+          })
+          .catch(() => {
+            const el = document.getElementById(`gh-stats-${idx}`);
+            if (el) el.textContent = p.githubRepo;
+          });
+      });
+    }
+
+    renderProjects();
+    fetchGithubStats();
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.getAttribute("data-filter");
+        renderProjects();
+        fetchGithubStats();
+      });
+    });
+    document.getElementById("projectSearch").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProjects();
+      fetchGithubStats();
+    });
+
+    // Modals
+    function closeAllModals() {
+      document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
+    }
+    document.querySelectorAll("[data-close-modals]").forEach((b) => b.addEventListener("click", closeAllModals));
+    document.querySelectorAll(".modal-backdrop").forEach((m) => {
+      m.addEventListener("click", (e) => { if (e.target === m) closeAllModals(); });
+    });
+
+    function openProjectModal(idx) {
+      const p = PROJECTS[idx];
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalBody").innerHTML = `
+        <p>${p.desc}</p>
+        <div><strong>Problem:</strong> ${p.problem}</div>
+        <div><strong>Solution:</strong> ${p.solution}</div>`;
+      document.getElementById("modalFooter").innerHTML = `
+        <a class="btn btn-primary" href="${p.liveUrl}" target="_blank" rel="noopener">Open Live / Repo ↗</a>
+        ${p.githubRepo ? `<a class="btn btn-secondary" href="https://github.com/${p.githubRepo}" target="_blank" rel="noopener">Source Code</a>` : ""}`;
+      document.getElementById("projectModal").classList.add("open");
+    }
+
+    // Skills
+    const skillsGrid = document.getElementById("skillsGrid");
+    skillsGrid.innerHTML = SKILLS.map((s) => `
+      <div class="skill-card">
+        <div class="skill-cat"><span class="skill-dot"></span>${s.category}</div>
+        <div class="tag-row">${s.items.map((item) => `<span class="tag">${item}</span>`).join("")}</div>
+      </div>`).join("");
+    skillsGrid.querySelectorAll(".skill-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+
+    // Availability Popover
+    const availBtn = document.getElementById("availBtn");
+    const availPopover = document.getElementById("availPopover");
+    availBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = availPopover.classList.toggle("open");
+      availBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!availPopover.contains(e.target) && e.target !== availBtn) {
+        availPopover.classList.remove("open");
+      }
+    });
+
+    // KPI Counters
+    document.querySelectorAll("[data-count-target]").forEach((el) => {
+      const target = Number(el.getAttribute("data-count-target"));
+      const suffix = el.getAttribute("data-count-suffix") || "";
+      const obs = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - start) / 900);
+          el.textContent = `${Math.round((1 - Math.pow(1 - p, 3)) * target).toLocaleString()}${suffix}`;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }, { threshold: 0.4 });
+      obs.observe(el);
+    });
+
+    // Command Palette
+    const CMD_ACTIONS = [
+      { label: "Jump to Home", run: () => document.getElementById("home").scrollIntoView() },
+      { label: "Jump to Featured Projects", run: () => document.getElementById("projects").scrollIntoView() },
+      { label: "Jump to Education", run: () => document.getElementById("education").scrollIntoView() },
+      { label: "Jump to Skills", run: () => document.getElementById("skills").scrollIntoView() },
+      { label: "Copy Email (brianonyango229@gmail.com)", run: () => copyText("brianonyango229@gmail.com", "Email copied") },
+      { label: "Copy Phone (+254 700 911 507)", run: () => copyText("+254 700 911 507", "Phone copied") },
+      { label: "Open CV (PDF)", run: () => window.open("https://brnezekiel.me/Brian-Ezekiel-CV.pdf", "_blank") }
+    ];
+    const cmdBackdrop = document.getElementById("cmdBackdrop");
+    const cmdInput = document.getElementById("cmdInput");
+    const cmdList = document.getElementById("cmdList");
+
+    function renderCmd(q) {
+      const items = CMD_ACTIONS.filter((a) => a.label.toLowerCase().includes(q));
+      cmdList.innerHTML = items.map((a, i) => `<button type="button" class="cmd-item" data-cmd="${i}"><span>${a.label}</span><span class="mono" style="font-size:11px; color:var(--muted);">↵</span></button>`).join("");
+      cmdList.querySelectorAll(".cmd-item").forEach((b, i) => {
+        b.addEventListener("click", () => { closeAllModals(); items[i].run(); });
+      });
+    }
+    function openCmd() {
+      cmdInput.value = "";
+      renderCmd("");
+      cmdBackdrop.classList.add("open");
+      const g = document.getElementById("ghostMascot");
+      g.classList.add("wink");
+      setTimeout(() => g.classList.remove("wink"), 650);
+      setTimeout(() => cmdInput.focus(), 40);
+    }
+    document.getElementById("cmdOpenBtn").addEventListener("click", openCmd);
+    cmdInput.addEventListener("input", () => renderCmd(cmdInput.value.trim().toLowerCase()));
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openCmd();
+      } else if (e.key === "Escape") {
+        closeAllModals();
+      }
+    });
+
+    // Contact Form Validation & Counter
+    const sName = document.getElementById("senderName");
+    const sEmail = document.getElementById("senderEmail");
+    const sMsg = document.getElementById("senderMessage");
+    sMsg.addEventListener("input", () => {
+      const len = sMsg.value.length;
+      document.getElementById("msgCharCounter").textContent = `${len} / 1000`;
+      sMsg.classList.toggle("valid", len >= 10);
+      sMsg.classList.toggle("invalid", len > 0 && len < 10);
+    });
+    sEmail.addEventListener("input", () => {
+      const ok = sEmail.value.includes("@") && sEmail.value.includes(".");
+      sEmail.classList.toggle("valid", ok);
+      sEmail.classList.toggle("invalid", sEmail.value.length > 0 && !ok);
+    });
+    sName.addEventListener("input", () => {
+      const ok = sName.value.trim().length >= 2;
+      sName.classList.toggle("valid", ok);
+      sName.classList.toggle("invalid", sName.value.length > 0 && !ok);
+    });
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const subject = encodeURIComponent(`Portfolio inquiry from ${sName.value.trim()}`);
+      const body = encodeURIComponent(`Name: ${sName.value.trim()}\nEmail: ${sEmail.value.trim()}\n\n${sMsg.value.trim()}`);
+      window.location.href = `mailto:brianonyango229@gmail.com?subject=${subject}&body=${body}`;
+      showToast("Opening your email app...");
+    });
+
+    // Scroll Progress, Sticky Indicator & Floating Dock Physics
+    const scrollProgress = document.getElementById("scrollProgress");
+    const progressRingFg = document.getElementById("progressRingFg");
+    const stickyIndicator = document.getElementById("stickyIndicator");
+    const dockLinks = Array.from(document.querySelectorAll(".dock-link"));
+    const dockNav = document.getElementById("dockNav");
+    const dockPill = document.getElementById("dockPillHighlight");
+    const ghost = document.getElementById("ghostMascot");
+    const pupilL = document.getElementById("pupilLeft");
+    const pupilR = document.getElementById("pupilRight");
+    const sections = [
+      { id: "home", num: "01", name: "Home" },
+      { id: "projects", num: "02", name: "Projects" },
+      { id: "education", num: "03", name: "Education" },
+      { id: "contact", num: "04", name: "Contact" }
+    ];
+
+    let activeLink = dockLinks[0];
+    let currentX = 0, targetX = 0, velX = 0;
+
+    function updateDockTargets(link) {
+      activeLink = link;
+      dockLinks.forEach((l) => l.classList.remove("active"));
+      link.classList.add("active");
+      const navRect = dockNav.getBoundingClientRect();
+      const r = link.getBoundingClientRect();
+      dockPill.style.width = `${r.width}px`;
+      dockPill.style.transform = `translateX(${(r.left - navRect.left).toFixed(1)}px)`;
+      targetX = (r.left - navRect.left) + (r.width / 2) - 24;
+    }
+
+    dockLinks.forEach((link) => {
+      link.addEventListener("click", () => updateDockTargets(link));
+    });
+
+    const dockCvBtn = document.getElementById("dockCvBtn");
+    if (dockCvBtn) {
+      dockCvBtn.addEventListener("mouseenter", () => ghost.classList.add("happy"));
+      dockCvBtn.addEventListener("mouseleave", () => ghost.classList.remove("happy"));
+    }
+
+    function onScroll() {
+      const top = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = height > 0 ? Math.min(1, Math.max(0, top / height)) : 0;
+      scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      progressRingFg.style.strokeDashoffset = (56.55 * (1 - ratio)).toFixed(2);
+      stickyIndicator.classList.toggle("show", top > 260);
+
+      let current = sections[0];
+      sections.forEach((s) => {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= 240) current = s;
+      });
+      document.getElementById("stickyNum").textContent = current.num;
+      document.getElementById("stickyName").textContent = current.name;
+      const matchLink = dockLinks.find((l) => l.getAttribute("data-section") === current.id);
+      if (matchLink && matchLink !== activeLink) updateDockTargets(matchLink);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    stickyIndicator.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // 60fps Ghost Spring Physics & Cursor-Tracking Eyes
+    function updateEyes(clientX, clientY) {
+      const r = ghost.getBoundingClientRect();
+      const angle = Math.atan2(clientY - (r.top + 18), clientX - (r.left + 24));
+      const dx = Math.cos(angle) * 2.1;
+      const dy = Math.sin(angle) * 2.1;
+      pupilL.setAttribute("cx", (17.5 + dx).toFixed(2));
+      pupilL.setAttribute("cy", (18 + dy).toFixed(2));
+      pupilR.setAttribute("cx", (30.5 + dx).toFixed(2));
+      pupilR.setAttribute("cy", (18 + dy).toFixed(2));
+    }
+    window.addEventListener("mousemove", (e) => updateEyes(e.clientX, e.clientY), { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) updateEyes(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    function animateGhost() {
+      const force = (targetX - currentX) * 0.14;
+      velX = (velX + force) * 0.72;
+      currentX += velX;
+      const tilt = Math.max(-10, Math.min(10, velX * 0.7));
+      ghost.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0) rotate(${tilt.toFixed(2)}deg)`;
+      requestAnimationFrame(animateGhost);
+    }
+
+    window.addEventListener("load", () => {
+      updateDockTargets(activeLink);
+      currentX = targetX;
+      onScroll();
+      requestAnimationFrame(animateGhost);
+    });
+    window.addEventListener("resize", () => updateDockTargets(activeLink));
+  </script>
 </body>
 </html>
